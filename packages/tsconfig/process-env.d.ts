@@ -133,6 +133,17 @@ declare namespace NodeJS {
     NEXT_PRIVATE_TURNSTILE_SECRET_KEY?: string;
 
     /**
+     * Autonoma Environment Factory environment variables.
+     *
+     * Both must be set for the `/api/autonoma` test-data endpoint to mount, and
+     * they must differ from each other. `AUTONOMA_SHARED_SECRET` is shared with
+     * Autonoma and verifies request signatures; `AUTONOMA_SIGNING_SECRET` never
+     * leaves this app and signs the teardown token.
+     */
+    AUTONOMA_SHARED_SECRET?: string;
+    AUTONOMA_SIGNING_SECRET?: string;
+
+    /**
      * Google Vertex AI environment variables
      */
     GOOGLE_VERTEX_PROJECT_ID?: string;

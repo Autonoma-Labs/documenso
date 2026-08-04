@@ -25,6 +25,7 @@ import { requestId } from 'hono/request-id';
 import type { Logger } from 'pino';
 
 import { aiRoute } from './api/ai/route';
+import { autonomaRoute } from './api/autonoma/autonoma';
 import { downloadRoute } from './api/download/download';
 import { filesRoute } from './api/files/files';
 import { type AppContext, appContext } from './context';
@@ -113,6 +114,9 @@ app.route('/api/ai', aiRoute);
 
 // CSC OAuth routes (mounted from @documenso/ee).
 app.route('/api/csc', csc);
+
+// Autonoma test-data seeding. No-op unless both Autonoma secrets are set.
+app.route('/api/autonoma', autonomaRoute);
 
 // API servers.
 app.route('/api/v1', tsRestHonoApp);
