@@ -255,7 +255,7 @@ export const PublicProfileForm = ({ className, profile, onProfileUpdate }: Publi
               disabled={!form.formState.isDirty}
               loading={form.formState.isSubmitting}
             >
-              <Trans>Update</Trans>
+              <Trans>Save profile</Trans>
             </Button>
           </div>
         </fieldset>

@@ -147,7 +147,7 @@ export const SettingsSecurityPasskeyTableActions = ({
                   </DialogClose>
 
                   <Button type="submit" loading={isUpdatingPasskey}>
-                    <Trans>Update</Trans>
+                    <Trans>Save passkey</Trans>
                   </Button>
                 </DialogFooter>
               </fieldset>
