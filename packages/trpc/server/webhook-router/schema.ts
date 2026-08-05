@@ -5,6 +5,7 @@ import { z } from 'zod';
 
 export const ZWebhookUrlSchema = z
   .string()
+  .trim()
   .url()
   .refine((url) => !isPrivateUrl(url), {
     message: 'Webhook URL cannot point to a private or loopback address',
@@ -22,7 +23,17 @@ export const ZCreateWebhookRequestSchema = z.object({
   eventTriggers: z
     .array(z.nativeEnum(WebhookTriggerEvents))
     .min(1, { message: 'At least one event trigger is required' }),
-  secret: z.string().nullable(),
+  /**
+   * Sent verbatim as the `X-Documenso-Secret` header on every delivery, so
+   * surrounding whitespace reaches the receiver and fails its comparison with
+   * no visible cause. Trimmed here, and a whitespace-only secret is stored as
+   * no secret at all rather than as a header of blanks.
+   */
+  secret: z
+    .string()
+    .trim()
+    .transform((value) => value || null)
+    .nullable(),
   enabled: z.boolean(),
 });
 
