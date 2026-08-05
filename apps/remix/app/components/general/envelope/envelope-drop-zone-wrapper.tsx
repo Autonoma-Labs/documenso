@@ -6,6 +6,7 @@ import { APP_DOCUMENT_UPLOAD_SIZE_LIMIT, IS_BILLING_ENABLED } from '@documenso/l
 import { getAllowedUploadMimeTypes } from '@documenso/lib/constants/document-conversion';
 import { DEFAULT_DOCUMENT_TIME_ZONE, TIME_ZONES } from '@documenso/lib/constants/time-zones';
 import { AppError } from '@documenso/lib/errors/app-error';
+import { envelopeTitleFromFileName } from '@documenso/lib/universal/file-name';
 import { megabytesToBytes } from '@documenso/lib/universal/unit-convertions';
 import { formatDocumentsPath, formatTemplatesPath } from '@documenso/lib/utils/teams';
 import { trpc } from '@documenso/trpc/react';
@@ -66,7 +67,7 @@ export const EnvelopeDropZoneWrapper = ({ children, type, className }: EnvelopeD
       const payload = {
         folderId,
         type,
-        title: files[0].name,
+        title: envelopeTitleFromFileName(files[0].name),
         meta: {
           timezone: userTimezone,
         },

@@ -4,6 +4,7 @@ import { useCurrentOrganisation } from '@documenso/lib/client-only/providers/org
 import { useSession } from '@documenso/lib/client-only/providers/session';
 import { DEFAULT_DOCUMENT_TIME_ZONE, TIME_ZONES } from '@documenso/lib/constants/time-zones';
 import { AppError } from '@documenso/lib/errors/app-error';
+import { envelopeTitleFromFileName } from '@documenso/lib/universal/file-name';
 import { formatDocumentsPath, formatTemplatesPath } from '@documenso/lib/utils/teams';
 import { trpc } from '@documenso/trpc/react';
 import type { TCreateDocumentPayloadSchema } from '@documenso/trpc/server/document-router/create-document.types';
@@ -78,7 +79,7 @@ export const DocumentUploadButtonLegacy = ({ className, type }: DocumentUploadBu
       setIsLoading(true);
 
       const payload = {
-        title: file.name,
+        title: envelopeTitleFromFileName(file.name),
         folderId: folderId ?? undefined,
         meta: {
           timezone: userTimezone,
