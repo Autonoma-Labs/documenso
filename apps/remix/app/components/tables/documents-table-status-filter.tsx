@@ -83,13 +83,19 @@ export const DocumentsTableStatusFilter = ({ stats }: DocumentsTableStatusFilter
   );
 };
 
+/**
+ * Ordered by where a document sits in its lifecycle — waiting on you, being
+ * drafted, out for signature, done — then the three ways it can end without
+ * being signed. The previous order interleaved terminal and in-progress states,
+ * so `DRAFT` sat below `CANCELLED`.
+ */
 const SELECTABLE_STATUSES: ExtendedDocumentStatus[] = [
   ExtendedDocumentStatus.INBOX,
+  ExtendedDocumentStatus.DRAFT,
   ExtendedDocumentStatus.PENDING,
   ExtendedDocumentStatus.COMPLETED,
-  ExtendedDocumentStatus.CANCELLED,
-  ExtendedDocumentStatus.DRAFT,
   ExtendedDocumentStatus.REJECTED,
+  ExtendedDocumentStatus.CANCELLED,
   ExtendedDocumentStatus.EXPIRED,
 ];
 
