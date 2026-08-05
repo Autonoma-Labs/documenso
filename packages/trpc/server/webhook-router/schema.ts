@@ -26,14 +26,10 @@ export const ZCreateWebhookRequestSchema = z.object({
   /**
    * Sent verbatim as the `X-Documenso-Secret` header on every delivery, so
    * surrounding whitespace reaches the receiver and fails its comparison with
-   * no visible cause. Trimmed here, and a whitespace-only secret is stored as
-   * no secret at all rather than as a header of blanks.
+   * no visible cause. Trimming only: a cleared or whitespace-only secret stays
+   * the empty string, which is what the edit dialog stores today.
    */
-  secret: z
-    .string()
-    .trim()
-    .transform((value) => value || null)
-    .nullable(),
+  secret: z.string().trim().nullable(),
   enabled: z.boolean(),
 });
 
