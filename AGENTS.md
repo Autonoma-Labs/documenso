@@ -57,3 +57,18 @@
 - Use `(params: Route.Params)` and `(loaderData: Route.LoaderData)` for routes
 - Directly return data from loaders, don't use `json()`
 - Use `superLoaderJson` when sending complex data through loaders such as dates or prisma decimals
+
+## Autonoma Test Data
+
+Autonoma runs end-to-end tests against a preview of this app. Before each run it
+calls `POST /api/autonoma` to seed the data those tests need, and calls it again
+afterwards to tear that data down. The endpoint is a thin wrapper around a
+factory per model (`apps/remix/server/api/autonoma/factories/`), and every
+factory creates rows by calling the app's own creation path — `createUser`,
+`createOrganisation`, `createTeam`, and so on — so seeded data carries the same
+password hashes, defaults, relations and side effects that real usage produces.
+
+When you add a model, or change the code that creates an existing one, update
+the matching factory in the same change. A factory that drifts from its creation
+path seeds data the app itself would never produce, and the E2E suite starts
+failing on data shape rather than on real regressions.
