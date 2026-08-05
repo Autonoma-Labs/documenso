@@ -163,7 +163,7 @@ export const OrganisationEmailUpdateDialog = ({
                 </Button>
 
                 <Button type="submit" loading={isPending}>
-                  <Trans>Update</Trans>
+                  <Trans>Save email</Trans>
                 </Button>
               </DialogFooter>
             </fieldset>

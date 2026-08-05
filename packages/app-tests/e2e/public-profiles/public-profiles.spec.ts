@@ -29,7 +29,7 @@ test('[PUBLIC_PROFILE]: create team profile', async ({ page }) => {
   await page.getByRole('textbox', { name: 'Bio' }).click();
   await page.getByRole('textbox', { name: 'Bio' }).fill(publicProfileBio);
 
-  await page.getByRole('button', { name: 'Update' }).click();
+  await page.getByRole('button', { name: 'Save profile' }).click();
 
   await expect(page.getByRole('status').first()).toContainText('Your public profile has been updated.');
 
